@@ -1,0 +1,15 @@
+.mp-guide{--mp-ink:#223c33;--mp-line:#becbbf;--mp-field:#e3ebe2;--mp-paper:#fffaf0;--mp-alert:#794029}
+.mp-guide .ag-hero h1{max-width:18ch;font-size:clamp(2rem,4.2vw,4rem);overflow-wrap:anywhere}
+.mp-guide .mp-overview{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:24px;color:#fff8e9;background:var(--mp-ink);overflow-wrap:anywhere}
+.mp-overview small{color:#c6e0d1;font-size:.875rem;font-weight:700}.mp-overview strong{margin:0;font:600 clamp(1.3rem,2.4vw,2rem)/1.2 var(--font-display)}.mp-overview p{margin:0;line-height:1.55}.mp-overview a{color:inherit;justify-self:start}
+.mp-guide .ag-text{min-width:0}.mp-guide .ag-toc{overflow-wrap:anywhere}.mp-guide .ag-section h2{scroll-margin-top:7rem;overflow-wrap:anywhere}
+.mp-guide figure{margin:28px 0;padding:clamp(14px,3vw,25px);border:1px solid var(--mp-line);background:var(--mp-field);border-radius:4px;min-width:0}
+.mp-guide figcaption{font-size:clamp(1.05rem,2vw,1.22rem);font-weight:750;margin:0 0 16px;line-height:1.45}
+.mp-guide figure p{font-size:1rem;margin:14px 0 0;line-height:1.55}
+.mp-guide .mp-options,.mp-guide .mp-scope{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mp-options li,.mp-scope div{margin:0!important;min-width:0;background:var(--mp-paper);padding:clamp(12px,2.4vw,18px);border:1px solid var(--mp-line);border-radius:3px;overflow-wrap:anywhere}
+.mp-options b,.mp-scope dt{font-size:1.04rem;display:block;margin:0 0 5px;font-weight:750}.mp-guide .mp-options li,.mp-scope dd{font-size:.97rem;line-height:1.55}.mp-options li:last-child{border-top:3px solid var(--mp-alert)}
+.mp-guide .mp-scope{grid-template-columns:repeat(2,minmax(0,1fr))}.mp-scope dd{margin:0}
+.mp-guide .mp-offer{background:#dce7dc;border-top:4px solid var(--mp-ink);padding:clamp(18px,4vw,32px);border-radius:4px;margin-top:45px}.mp-offer h2{margin-top:0;font-size:clamp(1.3rem,3vw,1.9rem)}.mp-offer nav{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem}.mp-offer nav a{font-weight:700}
+.mp-guide .mp-card{color:var(--mp-ink);background:var(--mp-paper);border-color:var(--mp-line)}.mp-guide .mp-card:hover,.mp-guide .mp-card:focus-visible{background:var(--mp-field);border-color:#5c7b6e}.mp-guide .mp-card b{overflow-wrap:anywhere;font-size:clamp(1.05rem,2vw,1.4rem)}.mp-guide .mp-card small{font-size:.875rem;color:var(--mp-ink)}
+@media(max-width:620px){.mp-guide .mp-overview{padding:18px}.mp-guide .mp-options,.mp-guide .mp-scope{grid-template-columns:1fr}}
