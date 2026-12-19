@@ -123,15 +123,33 @@ const showAnalyticsConsent = () => {
 if (readAnalyticsConsent() === 'accepted') loadMetrika();
 else showAnalyticsConsent();
 
+const isArticle = /^\/(?:en\/)?insights\/.+/.test(location.pathname);
+const articleServicePaths = new Set([
+  '/ai/', '/ai/prototyping-mvp/', '/ai/operations-analytics/', '/ai/creative-production/',
+  '/consulting/finance-investments/', '/consulting/process-optimization/', '/consulting/risk-control/',
+  '/solutions/management-analytics/', '/books-games/development/'
+]);
+
+const isServiceInterest = link => {
+  if (!isArticle) return link.closest('.contact-paths,.actions,.contact-card');
+  if (link.origin !== location.origin || !link.closest('main')) return false;
+  const path = link.pathname.replace(/^\/en\//, '/');
+  // The review and enquiry links appear in several different article templates.
+  if (path === '/contact/' || (path === '/ai/' && link.hash === '#ai-process-review')) return true;
+  // Offer blocks also contain reading links; hero buttons often just jump down the page.
+  return articleServicePaths.has(path) &&
+    link.closest('.contact-card,.contact-paths,.forecast-offer-links,.ae-offer,.scenario-section .text-link');
+};
+
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href]');
   if (!link) return;
   if (link.href.startsWith('mailto:admin@akonnov.ru')) sendMetrikaGoal('contact_email_click');
   else if (link.hostname === 't.me' && link.pathname === '/biz_in') sendMetrikaGoal('contact_telegram_click');
-  else if (link.closest('.contact-paths,.actions,.contact-card')) sendMetrikaGoal('service_interest_click');
+  else if (isServiceInterest(link)) sendMetrikaGoal('service_interest_click');
 });
 
-if (/^\/(?:en\/)?insights\/.+/.test(location.pathname)) {
+if (isArticle) {
   let articleReadSent = false;
   addEventListener('scroll', () => {
     const available = document.documentElement.scrollHeight - innerHeight;
