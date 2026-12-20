@@ -181,4 +181,55 @@ if (form) {
  form.addEventListener("submit",event=>{event.preventDefault();draw();});
  form.addEventListener("reset",()=>setTimeout(applyProfile,0));
  applyProfile();
+ // Share the public model preset and context only. No campaign, budget or overrides.
+ const share = by('hw-share');
+ const copy = by('hw-share-button');
+ const state = by('hw-share-note');
+ const manual = by('hw-share-url');
+ const idle = state.textContent;
+ const params = new URLSearchParams(location.search);
+ const requested = params.get('model');
+ const length = params.get('ctx');
+ if (params.getAll('model').length === 1 && Object.hasOwn(profiles, requested)
+     && params.getAll('ctx').length === 1 && contextOptions(profiles[requested].max).map(String).includes(length)) {
+   input('preset').value = requested;
+   applyProfile();
+   input('context').value = length;
+   draw();
+ }
+ let revision = 0;
+ function resetSharing() {
+   revision++;
+   share.hidden = by('hw-engineer').open && !by('hw-engineer').hidden;
+   state.textContent = idle;
+   manual.value = '';
+   manual.hidden = true;
+ }
+ by('hw-engineer').addEventListener('toggle', resetSharing);
+ form.addEventListener('input', resetSharing);
+ form.addEventListener('change', resetSharing);
+ form.addEventListener('reset', resetSharing);
+ addEventListener('pageshow', resetSharing);
+ copy.addEventListener('click', async () => {
+   if (share.hidden) return;
+   const stamp = ++revision;
+   const url = new URL(location.pathname, location.origin);
+   url.searchParams.set('model', input('preset').value);
+   url.searchParams.set('ctx', input('context').value);
+   url.hash = 'calculator';
+   try {
+     await navigator.clipboard.writeText(url.href);
+     if (revision !== stamp) return;
+     manual.hidden = true;
+     state.textContent = t('Ссылка скопирована. В ней только модель и контекст.', 'Link copied. It includes only the model and context.');
+   } catch {
+     if (revision !== stamp) return;
+     manual.value = url.href;
+     manual.hidden = false;
+     manual.focus();
+     manual.select();
+     state.textContent = t('Скопируйте выделенную ссылку.', 'Copy the selected link.');
+   }
+ });
+ resetSharing();
 }

@@ -31,3 +31,10 @@
 .hw-guide-nav a:hover{background:#d8efde}.hw-guide-section{border-top:1px solid #b6c4bb;padding-top:1.5rem}
 .hw-sources{font-size:.9rem}
 .hw-page :focus-visible{outline:3px solid #297d68;outline-offset:3px}
+.hw-share:not([hidden]){display:flex;flex-flow:row wrap;gap:.45rem 1rem;align-items:center;margin:.75rem 0 1.25rem}
+.hw-share button{display:inline-flex;align-items:center;gap:.48rem;background:transparent;color:#18503d;border:1px solid #86aa99;border-radius:.65rem;min-height:44px;padding:.65rem .95rem;font:inherit;line-height:1.35;font-weight:730;text-align:left;cursor:pointer}
+.hw-share button:hover,.hw-share button:focus-visible{background:#dff4e7;border-color:#1b6849}
+.hw-share span{font-size:.92rem;line-height:1.5;color:#425b51}
+.hw-share input{flex:1 0 100%;min-width:0;width:100%;padding:.55rem;border:1px solid #5b8674;border-radius:.5rem;font:inherit;color:#152a28;background:#fff}
+.hw-share [hidden]{display:none}
+.hw-share svg{flex-shrink:0}
