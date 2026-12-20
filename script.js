@@ -8,7 +8,7 @@ const strings = isEnglish ? {
   privacyPath: '/en/privacy/', verifyAntispam: 'Please complete the anti-spam check.',
   topicLabel: 'Subject', reviewTopic: 'Business process review before adopting AI',
   describeTask: 'Please describe the task as well as the subject.',
-  topicAndMessageTooLong: 'The subject and description together must be no more than 4,000 characters.',
+  topicAndMessageTooLong: 'Please keep the whole enquiry within 4,000 characters, including the subject and any estimate.',
   sending: 'Sending…', sendFailed: 'Could not send your enquiry.',
   sent: 'Your enquiry has been sent. Thank you!',
   sendFailedEmail: 'Could not send your enquiry. Please email admin@akonnov.ru.'
@@ -19,7 +19,7 @@ const strings = isEnglish ? {
   privacyPath: '/privacy/', verifyAntispam: 'Подтвердите антиспам-проверку.',
   topicLabel: 'Тема обращения', reviewTopic: 'Разбор процесса перед внедрением ИИ',
   describeTask: 'Опишите задачу, одной темы недостаточно.',
-  topicAndMessageTooLong: 'Сократите описание: тема и описание вместе не должны превышать 4 000 знаков.',
+  topicAndMessageTooLong: 'Сократите текст заявки. Вместе с темой и расчётом в ней может быть до 4 000 знаков.',
   sending: 'Отправляем…', sendFailed: 'Не удалось отправить заявку.',
   sent: 'Заявка отправлена. Спасибо!',
   sendFailedEmail: 'Не удалось отправить заявку. Напишите на admin@akonnov.ru.'
@@ -167,16 +167,82 @@ if (contactForm) {
   const descriptionField = contactForm.querySelector('textarea[name="message"]');
   const descriptionLabel = descriptionField?.closest('label');
   let topicField;
-  if (descriptionLabel && new URLSearchParams(location.search).get('topic') === 'ai-process-review') {
+  const search = new URLSearchParams(location.search);
+  const topicKey = search.get('topic');
+  const topics = new Map([
+    ['ai-process-review', {subject: strings.reviewTopic}],
+    ['ai-hardware', isEnglish ? {
+      subject: 'Hardware for local AI',
+      heading: 'What do you want to run?',
+      help: 'What will you use the model for, and how many people will need it at once? If you plan to use your current computer, include its CPU, GPU and memory.'
+    } : {
+      subject: 'Оборудование для ИИ',
+      heading: 'Что хотите запустить?',
+      help: 'Расскажите, для какой работы нужна модель и сколько человек будут пользоваться ею одновременно. Если хотите использовать свой компьютер, укажите процессор, видеокарту и объём памяти.'
+    }],
+    ['ai-model-selection', isEnglish ? {
+      subject: 'Comparing AI models',
+      heading: 'What should the model get right?',
+      help: 'Describe a typical request and the answer you would expect. Which mistake would cost your team the most? A made-up example is fine.'
+    } : {
+      subject: 'Сравнение ИИ-моделей',
+      heading: 'Что поручите модели?',
+      help: 'Приведите пример запроса и ответа, который вас устроит. Какая ошибка обошлась бы вашей компании дороже всего? Имена и цифры можно заменить.'
+    }]
+  ]);
+  const selectedTopic = topics.get(topicKey);
+  let calculationField;
+  if (selectedTopic?.heading) {
+    document.querySelector('#contact-form-title').textContent = selectedTopic.heading;
+    document.querySelector('#ai-review-request > div > p:last-child').textContent = selectedTopic.help;
+  }
+  if (selectedTopic) {
+    const language = document.querySelector('.language-switcher');
+    if (language) language.href += '?topic=' + topicKey + '#ai-review-request';
+  }
+  if (descriptionLabel && selectedTopic) {
     const label = document.createElement('label');
     label.textContent = strings.topicLabel;
     topicField = document.createElement('input');
     topicField.type = 'text';
     topicField.name = 'topic';
     topicField.maxLength = 120;
-    topicField.defaultValue = strings.reviewTopic;
+    topicField.defaultValue = selectedTopic.subject;
     label.append(topicField);
     descriptionLabel.before(label);
+    if (topicKey === 'ai-hardware' && search.get('calc') === '1') {
+      // Only a same-tab calculator action supplies a draft. Never read free text from the URL.
+      let draft;
+      try {
+        const key = 'akonnov:hardware-draft:v1';
+        const raw = sessionStorage.getItem(key);
+        sessionStorage.removeItem(key);
+        if (raw) draft = JSON.parse(raw);
+      } catch { /* Storage is optional. The contact form still works without it. */ }
+      if (draft && typeof draft.text === 'string' && draft.text.length <= 800 &&
+          draft.lang === document.documentElement.lang && draft.expires > Date.now()) {
+        const group = document.createElement('div');
+        group.className = 'enquiry-draft';
+        const caption = document.createElement('label');
+        caption.textContent = isEnglish ? 'Your estimate · editable' : 'Расчёт · можно изменить';
+        calculationField = document.createElement('textarea');
+        calculationField.rows = draft.text.split('\n').length + 1;
+        calculationField.value = draft.text;
+        calculationField.maxLength = 800;
+        calculationField.autocomplete = 'off';
+        caption.append(calculationField);
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = isEnglish ? 'Remove estimate' : 'Убрать расчёт';
+        remove.addEventListener('click', () => {
+          calculationField.value = '';
+          group.remove();
+          descriptionField.focus();
+        });
+        group.append(caption, remove);
+        descriptionLabel.before(group);
+      }
+    }
   }
   let formStartSent = false;
   contactForm.addEventListener('input', () => {
@@ -195,13 +261,15 @@ if (contactForm) {
     const data = new FormData(contactForm);
     const topic = topicField?.value.trim();
     const description = data.get('message');
-    if (topic && !description.trim()) {
+    if (selectedTopic && !description.trim()) {
       status.textContent = strings.describeTask;
       descriptionField.focus();
       return;
     }
-    const message = topic ? `${strings.topicLabel}: ${topic}\n\n${description}` : description;
-    if (topic && message.trim().length > descriptionField.maxLength) {
+    const body = topic ? `${strings.topicLabel}: ${topic}\n\n${description}` : description;
+    const calc = calculationField?.value.trim();
+    const message = calc ? body + '\n\n' + calc : body;
+    if ((topic || calc) && message.trim().length > descriptionField.maxLength) {
       status.textContent = strings.topicAndMessageTooLong;
       return;
     }
@@ -224,6 +292,7 @@ if (contactForm) {
       const result = await response.json();
       if (!response.ok) throw new Error(result.message || strings.sendFailed);
       contactForm.reset();
+      calculationField?.closest('.enquiry-draft')?.remove();
       if (window.turnstile) window.turnstile.reset();
       status.textContent = strings.sent;
       sendMetrikaGoal('contact_form_success');
