@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <script>document.documentElement.classList.add("js")</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Proposed grain trading solution: deal margin, profit per tonne, documents, AI analytics and exception control alongside existing accounting systems.">
-  <title>AI Grain Trading — Margin and Deal Control</title>
+  <meta name="description" content="Trace storage costs, shipment delays and financing needs across 60 sample deals. Explore the dashboard and discuss a rollout for your trading desk.">
+  <title>CTRM AI Grain — grain trade margins and implementation</title>
   <link rel="canonical" href="https://akonnov.com/en/ai/grain-trading/">
   <link rel="alternate" hreflang="ru" href="https://akonnov.com/ai/grain-trading/">
   <link rel="alternate" hreflang="en" href="https://akonnov.com/en/ai/grain-trading/">
@@ -14,13 +14,13 @@
   <meta property="og:site_name" content="Anton Konnov">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://akonnov.com/en/ai/grain-trading/">
-  <meta property="og:title" content="AI Grain Trading — Margin and Deal Control">
-  <meta property="og:description" content="Proposed grain trading solution: deal margin, profit per tonne, documents, AI analytics and exception control alongside existing accounting systems.">
+  <meta property="og:title" content="CTRM AI Grain — grain trade margins and implementation">
+  <meta property="og:description" content="Trace storage costs, shipment delays and financing needs across 60 sample deals. Explore the dashboard and discuss a rollout for your trading desk.">
   <meta property="og:image" content="https://akonnov.com/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"AI Grain Trading — Margin and Deal Control","description":"Proposed grain trading solution: deal margin, profit per tonne, documents, AI analytics and exception control alongside existing accounting systems.","url":"https://akonnov.com/en/ai/grain-trading/","inLanguage":"en-US"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akonnov.com/en/"},{"@type":"ListItem","position":2,"name":"AI","item":"https://akonnov.com/en/ai/"},{"@type":"ListItem","position":3,"name":"AI Grain Trading","item":"https://akonnov.com/en/ai/grain-trading/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"CTRM AI Grain — grain trade margins and implementation","description":"Trace storage costs, shipment delays and financing needs across 60 sample deals. Explore the dashboard and discuss a rollout for your trading desk.","url":"https://akonnov.com/en/ai/grain-trading/","inLanguage":"en-US"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://akonnov.com/en/"},{"@type":"ListItem","position":2,"name":"AI","item":"https://akonnov.com/en/ai/"},{"@type":"ListItem","position":3,"name":"AI Grain Trading","item":"https://akonnov.com/en/ai/grain-trading/"}]}]}</script>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/assets/grain-trading.css">
   <link rel="stylesheet" href="/assets/grain-demo-video.css">
@@ -28,6 +28,7 @@
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/assets/ctrm-offer.css">
 </head>
 <body class="grain-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
@@ -38,21 +39,34 @@
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">›</span><a href="/en/ai/">AI</a><span aria-hidden="true">›</span><span aria-current="page">AI Grain Trading</span></nav>
 
 <main id="main">
-  <section class="grain-hero">
-    <p class="eyebrow">AI Grain Trading · management analytics and AI automation</p>
-    <p class="grain-status">Proposed solution</p>
-    <h1>See the true margin<br><em>of every grain trade</em></h1>
-    <p class="lead">A single management layer for grain trading: from the counterparty, contract and batch to logistics, documents, payments and the financial result.</p>
-    <p class="grain-definition">CTRM (Commodity Trading and Risk Management) covers commodity trading and risk. The proposal adds these capabilities and AI tools to existing accounting rather than replacing it by default.</p>
-    <div class="actions"><a class="button primary" href="#next-step">Discuss discovery</a><a class="button outline-light" href="#scope">Explore the scope</a></div>
-    <ul class="grain-hero-points" aria-label="Key project elements"><li>Planned, forecast and actual margin</li><li>Profit per tonne and cost drill-down</li><li>AI with sources and action approval</li></ul>
-  </section>
+  <section class="grain-hero"><p class="eyebrow">CTRM AI Grain · physical grain trading</p>
+    <h1>What changed the margin<br><em>on this grain trade?</em></h1>
+    <p class="lead">See how storage, freight, exchange rates and financing affect profit per tonne. Try a sample trade, then we can reconcile the numbers with your accounts.</p>
+    <div class="actions"><a class="button primary" href="https://ctrm.akonnov.com/en/">Open the demo</a><a class="button outline-light" href="#next-step">Discuss implementation</a><a class="ct-outline" href="#scope">Explore the scope ↓</a></div>
+    <p class="grain-definition">CTRM stands for Commodity Trading and Risk Management. The demo takes you from portfolio revenue to the costs of a single shipment. I can adapt the calculations to your accounting rules and connect them to your ERP.</p>
+    <ul class="grain-hero-points"><li>Plan, actuals and forecast</li><li>Margin per tonne</li><li>Deadlines, cash flow and credit</li></ul>
+    </section>
 
   <section class="grain-section grain-white" aria-labelledby="grain-demo-title">
     <div class="grain-section-heading"><p class="eyebrow">Interactive demo</p><div>
-      <h2 id="grain-demo-title">Explore trade economics across two sample snapshots</h2>
-      <p>Open an alert, compare up to three trades, and trace a change in margin to individual costs. The English dashboard, source data and report downloads are open to everyone. Ask the analyst or send a report by email after signing in with an invited account.</p>
-    </div></div>
+      <h2 id="grain-demo-title">Why did storage cost more at the same rate?</h2><p>Compare two forecasts for the same lot in GRAIN-0008. The first seven days are free. The plan allows for 15 billable days at RUB 5 per tonne per day.</p></div></div>
+    <fieldset class="ct-bridge" id="storage-example"><legend>GRAIN-0008 · Forecast date</legend>
+  <input type="radio" name="forecast-date" id="forecast-0" value="0" aria-controls="quote-0" checked><label for="forecast-0">11 November 2026</label><input type="radio" name="forecast-date" id="forecast-1" value="1" aria-controls="quote-1"><label for="forecast-1">12 November 2026</label>
+  <div class="ct-quotes" aria-live="polite"><div id="quote-0" role="group" aria-labelledby="forecast-0"><dl>
+      <div><dt>Billable days</dt><dd>26</dd></div>
+      <div><dt>Planned cost</dt><dd>RUB 130,030.21</dd></div>
+      <div><dt>Forecast cost</dt><dd>RUB 221,958.79</dd></div>
+      <div><dt>Against plan</dt><dd class="ct-effect">+RUB 91,928.57</dd></div>
+    </dl><p>Eleven extra days added RUB 95,355.49. Lower tonnage after drying and cleaning offset RUB 3,426.92. Check the scheduled shipping date first.</p></div><div id="quote-1" role="group" aria-labelledby="forecast-1"><dl>
+      <div><dt>Billable days</dt><dd>15</dd></div>
+      <div><dt>Planned cost</dt><dd>RUB 130,030.21</dd></div>
+      <div><dt>Forecast cost</dt><dd>RUB 128,053.15</dd></div>
+      <div><dt>Against plan</dt><dd class="ct-effect">−RUB 1,977.07</dd></div>
+    </dl><p>The revised schedule matches the plan. Only the difference in clean weight remains. The trade is still open, so this is not a realised saving.</p></div></div>
+    <small>Costs and variances are rounded independently after calculation.</small></fieldset>
+    <div class="ct-demo-info"><div><p>The dashboard contains 60 synthetic trades. Find GRAIN-0008 in the alerts for 11 November or compare up to three trades. You can download reports and datasets without signing in. The demo does not accept uploads.</p><p>To ask the AI analyst, follow the sign-in link sent to your email. Each verified address gets 100 messages in total, including follow-ups. Guests can email reports only to their own verified address.</p></div>
+    <div class="ct-choices"><a href="https://ctrm.akonnov.com/en/">Check the calculation ↗</a><a href="#video-demo">Watch the walkthrough ↓</a>
+    <a href="https://ctrm.akonnov.com/datasets/base?download=true">Download the 11 November data · JSON</a><a class="ct-repo" href="https://github.com/antonkonnov/CTRM-AI-Grain"><span>Check margins and storage costs in Python</span><small>GitHub · CTRM AI Grain ↗</small></a></div></div>
     <div id="video-demo" class="grain-demo-video" aria-labelledby="grain-video-title">
       <div class="grain-demo-video-intro">
         <p class="eyebrow">English walkthrough · 10:49</p>
@@ -106,7 +120,8 @@
   </section>
 
   <section class="grain-section grain-dark" aria-labelledby="dashboard-title">
-    <div class="grain-split-heading"><div><p class="eyebrow">Management dashboard</p><h2 id="dashboard-title">From a company metric to the calculation and source document</h2></div><div><p>The proposed interface combines financial and operational indicators, filtered by period, product, counterparty, employee and trade status. A manager can move from an aggregate to a trade and its calculation.</p><p>Exception indicators cover margin, turnover, contractual deadlines and overdue debt. Thresholds follow company rules rather than generic template values.</p></div></div>
+    <div class="grain-split-heading"><div><p class="eyebrow">Management dashboard</p><h2 id="dashboard-title">From portfolio results to individual costs</h2></div><div><p>Filter by period, crop, buyer or manager. Compare revenue, tonnage and margin, then open a deal to inspect individual costs and reference rates from the sample data.</p><p>In the cash forecast, delay a receipt and check whether the unused credit line covers the shortfall. In a deployment, we can link costs to source records and apply your own thresholds.</p></div></div>
+    <a class="ct-overview" href="https://ctrm.akonnov.com/en/"><img width="1090" height="420" loading="lazy" src="/assets/ctrm-overview-en.webp" alt="Revenue by shipment month and buyer share of sales in the synthetic demo"><span>Open the demo ↗</span></a>
     <div class="grain-margin-states">
       <article><span>Plan</span><h3>Initial commercial terms</h3><p>Expected prices, costs, timing, margin and profit per tonne under the agreed trade parameters.</p></article>
       <article><span>Forecast</span><h3>Result based on execution</h3><p>Expected margin updated as logistics, storage, funding and other conditions change.</p></article>
@@ -125,7 +140,7 @@
   </section>
 
   <section class="grain-section grain-soft" aria-labelledby="documents-title">
-    <div class="grain-section-heading"><p class="eyebrow">Documents and daily operations</p><div><h2 id="documents-title">AI supports preparation and control, not only search</h2><p>The core project combines several operational scenarios. Sources, rules and automation levels are defined after discovery and quality checks on company data.</p></div></div>
+    <div class="grain-section-heading"><p class="eyebrow">Documents and daily operations</p><div><p class="ct-future">Deployment options · not part of the public demo</p><h2 id="documents-title">AI supports preparation and control, not only search</h2><p>The core project combines several operational scenarios. Sources, rules and automation levels are defined after discovery and quality checks on company data.</p></div></div>
     <div class="grain-capability-grid">
       <article><h3>Document intake, OCR and RAG</h3><p>Documents from agreed folders, email, document exchange or accounting systems are classified, recognised where needed and linked to the counterparty and trade. Completeness, versions and contradictions are checked.</p><p>RAG searches the authorised dossier and returns the source. When confidence is insufficient, an employee confirms the classification and extracted details.</p></article>
       <article><h3>Counterparty record</h3><p>The AI agent extracts details from a document pack, checks completeness, identifies possible duplicates and inconsistencies, and prepares a structured record.</p><p>After employee review, data can be sent to the existing ERP/CRM through an agreed API or prepared as an import file. Operations are logged.</p></article>
@@ -146,7 +161,7 @@
   </section>
 
   <section class="grain-section grain-soft" aria-labelledby="stages-title">
-    <div class="grain-section-heading"><p class="eyebrow">Staged implementation</p><div><h2 id="stages-title">A working management foundation without launching every agent at once</h2><p>Stages allow data, calculations and practical workflows to be checked before automation expands according to agreed priorities.</p></div></div>
+    <div class="grain-section-heading"><p class="eyebrow">Staged implementation</p><div><h2 id="stages-title">Rolling out a CTRM system</h2><p>Stages allow data, calculations and practical workflows to be checked before automation expands according to agreed priorities.</p></div></div>
     <p class="grain-stage-note"><b>Start with analytics if that meets the immediate need.</b> A narrower option combines the dashboard, AI analyst, trade monitoring, exception detection and basic extracts. Automated counterparty and trade registration, extended document workflows and report generation belong to the core project.</p>
     <div class="grain-stage-grid">
       <article class="grain-stage-card"><span>CORE PROJECT · STAGES 1+2</span><h3>Dashboard, AI analyst and operational workflows</h3><p>The two tracks develop together as components become ready:</p><ul><li>integration, indicators, trade records and exceptions;</li><li>AI analysis, document processing, and counterparty and trade controls;</li><li>management reporting, notifications and agreed integration actions.</li></ul></article>
@@ -166,19 +181,15 @@
   </section>
 
   <section id="next-step" class="grain-section grain-gold" aria-labelledby="next-title">
-    <div class="grain-section-heading"><p class="eyebrow">First step</p><div><h2 id="next-title">Discovery before fixing the technical specification</h2><p>An initial conversation only needs to cover the current process, systems in use and the main management question. Access and working materials are provided later through an agreed secure process.</p></div></div>
-    <ol class="grain-discovery-grid">
-      <li><b>Systems and data</b><p>Configurations, interfaces, reference data, record quality and available history.</p></li>
-      <li><b>Processes and rules</b><p>Trade lifecycle, margin methods, limits, roles and approval points.</p></li>
-      <li><b>Priority scenario</b><p>A bounded implementation scope and control examples using representative data.</p></li>
-      <li><b>Acceptance criteria</b><p>Agreed checks of calculations, drill-down, documents, reports, permissions and error handling.</p></li>
-    </ol>
-    <p class="grain-next-copy">Discovery defines the specification, architecture, priorities and measurable outcome criteria. Baseline indicators support later assessment without promising an economic effect in advance.</p>
+    <div class="grain-section-heading"><p class="eyebrow">First step</p><div><h2 id="next-title">Reconcile one delivery route first</h2><p>Tell me where you record trades and which figures you reconcile by hand. We will agree on access and an anonymised sample before exchanging any data.</p></div></div>
+    <ol class="grain-discovery-grid"><li><b>Records</b><p>Select 5–10 closed deals and two open ones. Match contracts, lots, shipments and payments.</p></li><li><b>Rules</b><p>Check delivery terms, how freight and interest are allocated and when costs are recognised.</p></li><li><b>Differences</b><p>Reconcile tonnage, revenue and margin by cost line. Distinguish missing records from changes in terms.</p></li><li><b>Rollout</b><p>Define data exchange with your accounting system, user roles, reports and acceptance checks.</p></li></ol>
+    <p class="grain-next-copy">You receive an itemised reconciliation, a list of discrepancies and an estimate for connecting your data. The implementation fee and schedule depend on the scope we agree.</p><a class="ct-connect" href="#contact">Discuss implementation ↓</a>
   </section>
 
   <section class="related-links" aria-labelledby="related-title"><p class="eyebrow">Related capabilities</p><h2 id="related-title">Data, processes and the finance layer</h2><div><a href="/en/ai/ai-fabrica/">AI Fabrica architecture and agent roles<span aria-hidden="true">→</span></a><a href="/en/ai/">Applied AI and digital agents<span aria-hidden="true">→</span></a><a href="/en/consulting/process-optimization/">Business process optimisation<span aria-hidden="true">→</span></a><a href="/en/consulting/finance-investments/">Finance and investments<span aria-hidden="true">→</span></a><a href="/en/contact/">Discuss your task<span aria-hidden="true">→</span></a></div></section>
 
-  <section id="contact" class="contact contact-dark"><div><p class="eyebrow">AI Grain Trading</p><h2>Start with a management question and discovery</h2></div><div class="contact-card"><p>Describe which trade and margin data currently needs to be gathered and reconciled manually.</p><a class="button outline-light" href="mailto:admin@akonnov.ru?subject=AI%20Grain%20Trading%20%E2%80%94%20project%20discussion">Write about the project →</a><small>admin@akonnov.ru</small></div></section>
+  <section id="contact" class="contact contact-dark"><div><p class="eyebrow">CTRM AI Grain</p><h2>Discuss your trading workflow</h2></div>
+    <div class="contact-card"><p>What do you trade, how do you record deliveries and which figures do you need to verify? Please leave contracts and data exports out of your first email.</p><a class="button outline-light" href="mailto:projects@akonnov.ru?subject=CTRM%20AI%20Grain%20%E2%80%94%20implementation%20enquiry">Email Anton Konnov →</a><small>projects@akonnov.ru</small></div></section>
 </main>
 
 <footer class="site-footer"><nav aria-label="Footer navigation"><a href="/en/consulting/">Consulting</a><a href="/en/books-games/">Books &amp; Games</a><a href="/en/ai/">AI</a><a href="/en/portfolio/">Experience</a><a href="/en/cases/">Case Studies</a><a href="/en/about/">About Anton</a><a href="/en/insights/">Insights</a><a href="/en/contact/">Contact</a><a href="/en/privacy/">Privacy</a></nav><div class="footer-contacts"><a href="mailto:admin@akonnov.ru">admin@akonnov.ru</a><a href="https://t.me/biz_in" target="_blank" rel="noreferrer">Telegram ↗</a><a href="https://vk.com/anton.konnov" target="_blank" rel="noreferrer">VK ↗</a><a href="https://www.linkedin.com/in/antonkonnov/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div><small>© <span data-current-year>2026</span> Anton Konnov · Moscow</small></footer>
